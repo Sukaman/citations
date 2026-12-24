@@ -4,7 +4,14 @@
 <meta name="theme-color" content="#fbf9f5">
 <title>引用分析</title><style>
 *{box-sizing:border-box}
-body{margin:0;background:#f5f7f9;color:#1f2937;font-family:"Microsoft YaHei","PingFang SC",sans-serif;line-height:1.7}
+body{margin:0;padding-top:2.4em;background:#f5f7f9;color:#1f2937;font-family:"Microsoft YaHei","PingFang SC",sans-serif;line-height:1.7}
+#gnav{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;justify-content:center;
+ background:#fbf9f5;border-bottom:1px solid #e6e0d6;box-shadow:0 1px 4px rgba(0,0,0,.04);
+ font:14px/1 -apple-system,'PingFang SC',sans-serif;padding:.55em 0}
+#gnav a{color:#6b6560;text-decoration:none;padding:.35em .9em;border-right:1px solid #e6e0d6}
+#gnav a:last-child{border-right:0}
+#gnav a.cur{color:#8a5a2b;font-weight:600}
+#gnav a:hover{color:#8a5a2b}
 a{color:#1f6fb2;text-decoration:none}a:hover{text-decoration:underline}
 .wrap{max-width:1080px;margin:0 auto;padding:26px 20px}
 h1{font-size:24px;margin:0 0 8px}h2{font-size:18px;margin:22px 0 10px}h3{font-size:16px;margin:0 0 6px}
@@ -83,7 +90,7 @@ mark.kw{background:#ff9f1a;color:#000;padding:0 .12em;border-radius:2px;font-wei
   <button onclick="jumpFind(1)">↓</button>
   <button onclick="toggleFind()">✕</button>
 </div>
-<script id="payload" type="application/json">{"iv": "/0MxtngQ6Dt/3rfR", "data": "SWfwIEGd/8CrI82byD7roJ4TtAu+vkP1dS4kJlihMPSULMjWxpRwGhqppm1Jzqa7HQ4q6hcMifMO8haCvhyVSeHOhk7e5hs+N1NwE77RoHmpii5KTj/Jyf10q3WkPA3nMO0GnDXG+wI3Uhkdi66XBKjFAqzuceJ/JEhfJBiWZJaQo9fOSRw4FxtXz0XZnD16u5SHtZcyqhlo9DIiCAvUMK8tFygjcVIWY3cAlcrTbj0AaOjCJ/qSe+slS8P/UJDdHrZyvafQW0/lTC54+fgtzAR/EsGMosenWD9Wz8hkpn92W4X5DUNjsokj5k0QH/QvrQaTg+wUisfZdiwCz9DOCfYGnIUHM4oZtsd9HEUSJTWGMGopbLBJn3XY+5n5xfNLI85wzydkp5l+dyXusuVLhXGEHjtlDOtNDDDnEC+JAfOh+K9/evLsbO9mZY7JjX3Bo5Ba9XVCNO8Xcb6a6wO7JZyVH1MoWNwFdipTGgrFgWs125Vmk6dbaLXP8pIrywDsn3LM/ifTxOETXWG00WQo6Jw+ENlCwkGEmX39r9oJBY9Tas75qyriOrRKOx2VUYIHCBBnum+nBETcN3HV5p37UFlSbBP0Rn+bK46Uz557dPaW8LQFk0wEDiFbSB30du03kUgMqAopMQhxIhWctX0Xn7f3lB/FKmE+/SNlKqTKsIOLW7uw7RSszJRwbZSylV3VswpWFiYYxUrXDx0OE8FdaWF2fRLXoGN0ygPFnAwRERJLxvCvkg3GH5Zr72Psh3e4iAxw6NZMMljqvzC632ay8mOmw54/VDhu0JOrXQJOKF6dvzZNdgjX6TEP9kRDHPjhmLIjTsGLXknCQayeKj1MlrQ/KRMK5mAYSeuQfXf4e46Js4FLteIoTD7HgfS2ujZ8EPJpHu+QL6XzSA8kJ+bIEvspcg==", "salt": "RTazP2N1umi6v4jN8joHFw==", "iter": 600000}</script>
+<script id="payload" type="application/json">{"iv": "qvNGwlutRVjScvrS", "data": "JkSEMs22k6HURjQ8RW68auzX3pn9LGiUYzl0Lol4bCh8BZYeoE9dgyXe0gt6lwlkL4koLH8VVo9U6LY8ldxATcm70KkHA3+suSZTBkKaEx8pD1CzEXvvHXe71mLqrl5ebLSMqA9YFdumqXVl8PvzI/VhOKb5GeUMi/OTf/Kxk6pP7CeXAoADtr2kmzxhitpPJvztEM0TxDnsKVNdES5w4oC2+bpwTDzrdeWY179M69SMGFx+afZ9XkUBHREgLxbYGO4rTvzjyEF+6B0g5PGqhwsGNPl1jlmAS24AOQGeF/uUYuoJlHNvP0tEIXaqWX4Lv0yOSJ57/ZcMUU2mqP0CU79f6D2x7tePmdtfVLAbN3hYfiJ0GtXyquWB+Dce2KI4t9GEK1Hh0DJF2TDHW+X9sSEPKTwEQ57pLtYByKNbvznf9TM+vXA5H73dnlxOVFA9TIk/KVmOFenOKQC506XFIOCDH+yRGJ7z5Ul+HPfkf/Ai/Ofg6ZCQJQj2SF/8AF+h8FWq0aiW93jVPpSqro7PtV9w+TDlruoEhPaVHC3LXESmFRyjdPKjVmOPvOEMAuyjhPunRjymjFTBVKZsI3GoB56sC67c7atjgDs2pXi2xjTudPIMWXs5E/jGmra2DTJ3lSvz60NhSThk82zZ09jOLVBDfXvwp6K2dp6nI+1dLqccUvihckwOXeMzzRMUEoh6JkeiO1g48ACtPyWXhkcV55xAa0/U+h3xDBdo+Hqj5fCkLF5Rmj1OFmm9HGtGNXd+cyku1ZCX8p3H0S18w4rz6gHZxjNFC+BgrQYVF8wwNgam5X2ASI+WDbTJpXwqWDX6VV6DpVP4Bf+ftoTxhN1nTp11gdOEs3kN7rnWUMJB33dduN3ZgqT1Edsj1It+jpPvzn3WcOfGzBARTZkXc49Saysa/q6ND2vzgxOWa6Gyxkuhz85mxfF0eFNMhtbQsqrus/L3R3ZOaKxVCT0b02/0zuqBdHzdvMex3cpufVyCOfLpr903d/RPV/e1qjHm1hQLqp6s71q1fpyrNtytlg9j0sWSQjBbI86fKQbGU4pmli5kVw95mC2cSqwDIzTvAzFjqQHGhd5RY4xRkmKYIqKqaUWR+zYSmVNSvBokf2Brv5y1JPB1S4igf07mA+VXWEd3bFtGujDIN9Yg5rnyS2KrHJZxnd2gBFqrvuLtYyNuGW/ruK4G2iGfT31/2SQUOvCb2F3vKoJ2Hwi1jcblSUmq5ZC+vtjQC/retURE3cDXGAqqBWwDyOAMARGSxPCCMuFrUnonR9TxAxEE3YKq+0E5vCWF3aZxvRcyoNDlHySnALQY8H5R571X1PQ6iCz7wV7RFz6SDrUM4Eie9NL8juitBfCDSxyHtJHiA2A9dSmdTIoyLg8=", "salt": "RTazP2N1umi6v4jN8joHFw==", "iter": 600000}</script>
 
 <script>
 const P = JSON.parse(document.getElementById('payload').textContent);

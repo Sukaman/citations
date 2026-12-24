@@ -4,7 +4,14 @@
 <meta name="theme-color" content="#fbf9f5">
 <title>引用分析</title><style>
 *{box-sizing:border-box}
-body{margin:0;background:#f5f7f9;color:#1f2937;font-family:"Microsoft YaHei","PingFang SC",sans-serif;line-height:1.7}
+body{margin:0;padding-top:2.4em;background:#f5f7f9;color:#1f2937;font-family:"Microsoft YaHei","PingFang SC",sans-serif;line-height:1.7}
+#gnav{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;justify-content:center;
+ background:#fbf9f5;border-bottom:1px solid #e6e0d6;box-shadow:0 1px 4px rgba(0,0,0,.04);
+ font:14px/1 -apple-system,'PingFang SC',sans-serif;padding:.55em 0}
+#gnav a{color:#6b6560;text-decoration:none;padding:.35em .9em;border-right:1px solid #e6e0d6}
+#gnav a:last-child{border-right:0}
+#gnav a.cur{color:#8a5a2b;font-weight:600}
+#gnav a:hover{color:#8a5a2b}
 a{color:#1f6fb2;text-decoration:none}a:hover{text-decoration:underline}
 .wrap{max-width:1080px;margin:0 auto;padding:26px 20px}
 h1{font-size:24px;margin:0 0 8px}h2{font-size:18px;margin:22px 0 10px}h3{font-size:16px;margin:0 0 6px}
@@ -83,7 +90,7 @@ mark.kw{background:#ff9f1a;color:#000;padding:0 .12em;border-radius:2px;font-wei
   <button onclick="jumpFind(1)">↓</button>
   <button onclick="toggleFind()">✕</button>
 </div>
-<script id="payload" type="application/json">{"iv": "L6bNU2zHTIGcM6yx", "data": "GattbrHJWZ2nHfKVF2zenU5/+GJbuWOeAaZ+s12WeDzKrmQjhNNExJcix4hqbsBAgktxvc134lI8c1mZbyb9pJzwtjOQ4aSglN5cM6OfikE4knHT8kTHJqbTYs6OAbqYy6+ViEY80ymgBHNh3bh/56MxC5uULnx1A4af4AYrLQTZ62YsRslR+88IzRQrN1WJuTPul2UAcDo0X/phVfTkCY/m2aXAn9lcSmOPlnj8pGTU2k7Z1L2C/9kR4NWfuOi19ll+UoGkRIUJWOqg/LAN6/yCpL0XEfJGtomRUPPlAjUZGDyzagDcrlZte+3bdaUXLht7N9EBoJL2rmKEJIzdlDnHvIaE/hyl8B3SrqEAmo8PAV3kWZZz30baGB68PpXwjp7UthmxUNcbOd6avpwqRXtkV/LzADaXakI/SBIg9VdQKNDuYLwZV3/qmRBe76uzlY9H+CGC1Z5XfwjEftMdpvPRNF9bvCi7LU23qzWc0dszMY5Q7Zh/i3e4bQL5/FzEWINSCOSqcw11wKnbi80vlV/9iv1E2Cg4dqdKQlihaHksy9R9Lddf+2UVERV5yk3tT8fcFhh9oBIw8n/rsH9zh4qTOawxxvqdKpTM/9KbryTi4PHuL4W6gBuc07pVis+2sP1uvyv+6rJf70PdUg/knV5S/AgRyw4ztvDCRZooe1/yV8w595TGCcdTK+tkRZb/2rG8t2kw8W6F4UQqhfFAzF9ni2/xrZ/1HpXeOgxIZaiPzj6hZ/3e8NaMhGZQwco3sT1GoE2nPoRXXh5c6I9zcTJ2dBzHeZKgCaNop+LRe75Xpov5RmR+RMW10y0N1PNqJ/hRnv4K70EfymKgqTmLBj5W+c8XKj+pcRfQvXebcWWsQRpk/59UwkLaLSkaWzIcwY4AcXTpifVYu7tRHh2Vm98hOEzxOoO09VsrweDhna8Z81iXaSn2RqaEXlXSR5mJSFNzH4KefkILb30cQrPxckNpOGNL1ZTW8IKBGJU=", "salt": "RTazP2N1umi6v4jN8joHFw==", "iter": 600000}</script>
+<script id="payload" type="application/json">{"iv": "f5MicoKt3Yrmn/HG", "data": "h50cap6yYbefnA6fWxUnOIyLpzWa/1IMQHbjmiKwzOuRvxS0d5zUp8u/HXvjPkEBo10PhQX2h2NHPGmFA/fHESVMQso7uHcuRxcpckmK2Fo8zjj9eV4X+DuD3H1MnGkhDTPtRA7D3ygW9GMlAgQMglpGKqtdgPoLjduC3uBxBuXfv7eZjGKDBSrpocDh37pWWzCXDjVX2X5GjkA3j1+nrNmuZILmDTCJMkNi86T/juc/MtSdonvk+1S2g9kPyjAcXW7GWe04toD4dKfORPFGbB2jkW+o0cLq+kwcfzziS2EbE36zNVhBDwny5lbp2RA0zfBesrGdNzklTYP1ZG40xdQLwJMvG6lOMdEBN40dFsgRlQ+4VaOZWcLeUmB5mLDsDStfIyXgq+Yq27wVHLd7WuOmLwM8tR67ZOA9uICf2IGDRQufYqGc01DooUvuuQSB0h3o9bItIHJrMdsSPPTZazsocs10UXlZ+G7cpow2UTaad7kp/wh88dL/nTA81tqc7eRB5qK+70SG/jeymgX7gfWs4tea4XcBc9M2DXx2d05YsgTEaqSjCdET2y9oJjkiH5XmN+ztLIBHspM6JqeuwXj394hKZm7D2NhMPt+fQNWO36AkZZrsFjc+K0cPtu6iKmYPMyUrYhqZGY//EjVw9zQr3ILuTlQBEvPOfplBovF/hXkFKp75WhgFzBnr/7LJZFhf2MVrNpWzMeTMilK3oOFebiEIv0Gvo7e++djq/711DmN1QPW37J9xsoe5xBAj4BUIxf/AvPJurTXDAyPO4Wq71kyaFi20DAJqsC9ATSPQnRC5Q5M4c6Wqfaj7BktJRiE4WOt8WmgI3ASa+nUlS55wQTim0bmC/T7daNfp5REIDV6qMMA/ajbrCFFB3C8S+lSMe/GlADQ/llSPIZodOqx9z+QDofm9t8l+FbNtP5xFIcmDZKv1XQeQbqSFzBg1JvEVezly5ZoUB5ZIVXCaGCylXNYoZi6+qPwNdaKup9fq44TaAWMPMI/YuM1PZAwHxvLrnRFPKlw3A2TJkPdmQ5tod6iHbaXAy7uz2Qw7El32UOsmHs1KcYOFZcudYMLn9DMBrLwdlyWRpzxkJGt2zqAFDnzssdJIFECwWONVknnzae8UJRH79Wqd707yPKbotSqj0JEJCtRAMGdR+c10Tn18GaP/HKh3Cm07LsQ5qavIUt4CABmXnlyh4XW8pEdVrjfJ1WJdw0ladXqXY7J55BeXGrSt8vhhOr0UkCkzDo2wSra5kYGMrEDGevnozZ6EV4UUc2vcyAGAuFxvmo9SutXzTUGEE5stH1hoPOq99zC/8tLuPbmj6Bx3wx/qplYY4WTPF0wc8qpmaKXpIQBQgQ/cvMTaS9UN1s6yDT6feXU/KNe83XBQIGj0n0ugMft4sr+KX7IFOgc9812w6rlsOXpmyFxzPm7QI7/3Y8iNpjS5dHoyC+S1X5+11mIb", "salt": "RTazP2N1umi6v4jN8joHFw==", "iter": 600000}</script>
 
 <script>
 const P = JSON.parse(document.getElementById('payload').textContent);

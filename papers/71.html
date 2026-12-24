@@ -4,7 +4,14 @@
 <meta name="theme-color" content="#fbf9f5">
 <title>引用分析</title><style>
 *{box-sizing:border-box}
-body{margin:0;background:#f5f7f9;color:#1f2937;font-family:"Microsoft YaHei","PingFang SC",sans-serif;line-height:1.7}
+body{margin:0;padding-top:2.4em;background:#f5f7f9;color:#1f2937;font-family:"Microsoft YaHei","PingFang SC",sans-serif;line-height:1.7}
+#gnav{position:fixed;top:0;left:0;right:0;z-index:80;display:flex;justify-content:center;
+ background:#fbf9f5;border-bottom:1px solid #e6e0d6;box-shadow:0 1px 4px rgba(0,0,0,.04);
+ font:14px/1 -apple-system,'PingFang SC',sans-serif;padding:.55em 0}
+#gnav a{color:#6b6560;text-decoration:none;padding:.35em .9em;border-right:1px solid #e6e0d6}
+#gnav a:last-child{border-right:0}
+#gnav a.cur{color:#8a5a2b;font-weight:600}
+#gnav a:hover{color:#8a5a2b}
 a{color:#1f6fb2;text-decoration:none}a:hover{text-decoration:underline}
 .wrap{max-width:1080px;margin:0 auto;padding:26px 20px}
 h1{font-size:24px;margin:0 0 8px}h2{font-size:18px;margin:22px 0 10px}h3{font-size:16px;margin:0 0 6px}
@@ -83,7 +90,7 @@ mark.kw{background:#ff9f1a;color:#000;padding:0 .12em;border-radius:2px;font-wei
   <button onclick="jumpFind(1)">↓</button>
   <button onclick="toggleFind()">✕</button>
 </div>
-<script id="payload" type="application/json">{"iv": "liBaD9QIBLCoBm2g", "data": "Gwb1QYyy3vRIHnwOMsZSHVms8BocpjgLBYLAX1ziLAbQWqsICz0OQ08BbG+mgY+8i6MoYJVJ7gVpwFAuxAVsB8F4OXtVgWmIEe8aQquyyhEMKssaOrw7RZRf5q01LcBwikCw9cKoJlAJGUjvcnH7EtxObu0A2J2MVLNFVwLgLPe3lbUufdbUXkJ0kb2qQFKoH1qiPs33wUuapGP+GumzvpT3nosk7gBSrFjTpwoQH7XWxyeyUdA6imUClQSvmbPG5PKHUa46HvlFShar5extkpwsbDYr2LwJjcc0hWcuY37wuPLna4vhr6QOP6W3UW1FwGiM3s+BjNtaO7zXoK22ZWdze68guPDeMUdsdQmHYHWUT92lEp7ka0AwVSWyyxUBE2zDVAewGZGsAaRRv5q3OwlSsY/dlyKDXR2eCFn9C4zIFXpw97+UYg2TlUbI6vmEDcRxdxyO34jmBo6Qp3T3giofG9eUY6zWAFl7V4QuYp5ZcvIFoeVInsbLp4i7Wl0wsXgXVPwMQW7Fj8CuPIsDL3CGmUjzYW+WPAsr85aJIVpsDudr7kk1LVHGqAh9c4LlAF+pRRtCeniCFdToPWWwfQcPH+FNDdTvXBb+UiEtr5qBGW43yL2zwEFbD5wbCWa3q81L1CVR01b+MRkNc+4+usglozyoP7T7l++yIgVvVG6m2dtXgHiGXYcfsgUTUvAPOa+OSUztH/J63Tpmd7ZALK6vz8hjXMVFqiVAuts8VFuJmC391gd2veKVz/Jr2TacL8ETq/5vRQf3nfv+ANK/5fVsPEYzzMRfNaeh/eJPw3Q4Y9gauRpU5GilmetuqcNtipNEIECS/H3qTBFIDeUkXyWF3YREq9qloAh2tbzlu0Y4cnOzJjaEdipqSsz0wBZgvphL+NzBxeQicAWXEaOxQ8iNM45+jkX+I0AuY+86i4sSyjXZtNQYofrHVmLBaGcsUPsp/4G9XJmZawb4nGh5iaJQl0WGxxYMAHYLYji47eCwlhN6xXsQDY+nu51Cqw==", "salt": "RTazP2N1umi6v4jN8joHFw==", "iter": 600000}</script>
+<script id="payload" type="application/json">{"iv": "NVV9gA9hzkq0X4aO", "data": "fnpj+WOLBt9lnbe0ThwP0uyfF0J+ikKosMJfyNDIdXYsJlrBcbJFwNSqEzVT+2FuLvghtAs2+k5xrAS1XWf4ItV0gR2nc/pUpJA/iGPlTYskgyI9EuNWFtosl6jjsf9pedlQ8IF7AkAJE08LIkjSBKDrTAcW9HHP7WWoFbIvqR37zt7lP6WyR9qE4XLFlzU6oBdawuTTp03bhLEfFuUmhXdmgfF138an4qIoCq4bWp57AMgwvNhx9bUZKd/2KHeDm8XDpnnK0lV2et16Ux3VmXTUuXNZnDTY9Rqg8/gC/hy+gs/Lf2cOMnLBRg0VAkI+KgDQcj9ONiT/RSZLu5sN3IS63JIUYvkpQRPQEObnax2aJ+TpudywokvG9XCfw+QwQzIeN5leBaNFRkSaW0vGs0j2uYtpuNAnd+92JK/pUPWD84NJOtA4Evf0Abu68k4Qjez2SYiNIeErNxEZP8D4IWvFlwrLEY8IDneyR0EuRfUGKoNBcr3g+zOySQVFcX9rRGgjf7B37yU9w/PhCmO0V5/gZR+751fvnDh40HIBUq7CHTJzv+KdZJKxBOnxCHikgBjz+jFI4tIAiAenuNy1i8vHn0gi/0On8ek450TaJltdsoij631F3bG9PxIoc8uI0F0kSoCLID4d3rGm8xK9nIby03eGUM7Brue9UDDUFFblP8Fhe2xtqV2Tdplam+3T7+a1gH2dGbSIS0bK2yHlMqXjpNCn0iqF/ieFzyb2QhASOOlm84KVYidMvIBaBennm9txwNFnCd4SitqkdFs9/Bd+2Zy1/Jjef3E5MDk+LMpjWGUOA+LYlImQhMMfVJLUPXNEZALsZ/O2NgkiSTRw64XXHF5jZickyMISgeyZTsVEiZXEhApDFTtfLKZuNTHIVdlLcjZ946rQZD0ykPRRj3h72DbK3b+hReUlxuYcvKzd31scmdWlmOF+DNnpgjrtdAvWAVgC+vsuNCfakIjW53Wm5DYfQwVvOb9E7R2K/2RpVntoAnBvKR8ThWI6Y7BPHz2CKZYAlznWmN2SRPh7FW6PY/q4utjwpqWq8IhvJJWyk//C64Kee4hzM1szJru6dFWPmjV09bcDE9ZxXN8VagDZjpAezxjpGAVBsy1+D6rb3NA82Gy0BUeqzggb3QR3ZJmO3o3TaGoZQO+2yXk8iYn6OAPLpT3iu17pj7G4UysTG5Lfo4A77ucks9XIaYXJYDqwFj/OE4DGtqujY7ZHfi/ZgSQR2nCeQCu6/vdBKbBtZZuUvw81AP6RTUz2oF4YxRy8b36urQmNiTete3UDOvoZCOiFFpIIzYxzc8DbkH/z+6MI7WqDJUlXWZhQup/853akXPKeD47P9W2mY6EjgWOrTU/1l5pEs+/Hy4ABd2BTfGIkU0dhinKy+QAhdrY2Twxn5f3RQjzOUJIQjel396c/vZgg+ZI9Oxtf2092rLBKKvvWpiVrfeJr9DihDMRYDhFwdwQnpzp0vSgD5qc=", "salt": "RTazP2N1umi6v4jN8joHFw==", "iter": 600000}</script>
 
 <script>
 const P = JSON.parse(document.getElementById('payload').textContent);
