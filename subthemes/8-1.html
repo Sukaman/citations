@@ -1,7 +1,17 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="theme-color" content="#fbf9f5">
+<meta name="theme-color" content="#fbf9f5"><script>
+window.__afterShow = function(){
+  document.querySelectorAll('.cloud a[data-target]').forEach(function(a){
+    if (a.__citeBound) return; a.__citeBound = 1;
+    a.addEventListener('click', function(){
+      var el = document.getElementById(a.getAttribute('data-target'));
+      if (el && el.tagName === 'DETAILS') { el.open = true; }
+    });
+  });
+};
+</script>
 <title>引用分析</title><style>
 *{box-sizing:border-box}
 body{margin:0;padding-top:2.4em;background:#f5f7f9;color:#1f2937;font-family:"Microsoft YaHei","PingFang SC",sans-serif;line-height:1.7}
@@ -22,7 +32,12 @@ h1{font-size:24px;margin:0 0 8px}h2{font-size:18px;margin:22px 0 10px}h3{font-si
 .card{display:block;background:#fff;border:1px solid #e5e7eb;border-left:4px solid #1f4e79;border-radius:9px;padding:14px 16px;color:#111827}
 .card:hover{border-color:#2e74b5;text-decoration:none}
 .cloud{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:18px 20px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;line-height:1.6}
-.cloud a{font-weight:600;color:#1f4e79}.cloud a:nth-child(3n){color:#8a5a00}.cloud a:nth-child(3n+1){color:#0b7285}
+.cloud a{font-weight:600;color:#1f4e79;text-decoration:none}.cloud a:hover{text-decoration:underline}.cloud a:nth-child(3n){color:#8a5a00}.cloud a:nth-child(3n+1){color:#0b7285}
+.edetails{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:9px 13px;margin:7px 0}
+.edetails summary{cursor:pointer;font-size:13.5px;line-height:1.55}
+.edetails:target{outline:2px solid #f6c85f;background:#fffdf3}
+.citing-list{margin:8px 0 2px;padding-left:20px;font-size:13px}
+.citing-list li{margin:4px 0}
 table.rank{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
 table.rank th,table.rank td{border:1px solid #e5e7eb;padding:7px 9px;text-align:left;vertical-align:top}
 table.rank th{background:#f1f5f9;color:#1f4e79}
@@ -90,7 +105,7 @@ mark.kw{background:#ff9f1a;color:#000;padding:0 .12em;border-radius:2px;font-wei
   <button onclick="jumpFind(1)">↓</button>
   <button onclick="toggleFind()">✕</button>
 </div>
-<script id="payload" type="application/json">{"iv": "4wgiezvFpwsE+Bk8", "data": "xEHr8Hu1J70qWbipfjDwkzd46UCfXeoWP0NTP28xjP4sa3CwaqtIoA4Vro3KeGIKkJhqenvnLNa6AK0uZoMF1p9knxe4nJdBLy1sfHPBpugKLBjiMgvRQHNd9+fMt9SaBm2M87l0c6kUQPjZF5iruDRwlKx/xAgGM9B8POkVCCPpWFvTPJwIpZtygJ7fcJJv2LppMavytIfNt6id43QX4XxCZAteHsvNWiM9WO5urokMXX8mGWecP/Bkbi43Bn8mK7/1OtSo+oMxaUq1A7XPEfQNP6v9fPBoCVFlo/A1nGa9vrZA1/FGxBAqOZvjjjZSE2qE/7uMQTK37N9eXXdqS1p8daBH+OWVQIq+yQcz23E3XT7qBeKWnXQqfT6F1WdCgcoYqHF/VIvYbPJRi7vwpnJRFQ3/R2Kh8jQi3/YytjfZGL+SsvX+cH4K+kL6t9lIcrew4yjATKJrbcIyt7pVn0Cf7scKPqi3HNYYhZVkHZdfxfWtaPMimDNFV2U+Xa9WzhyUe8E4TysZ+j+VG0rJGWYFXzghHAyDiprLb0weKOAyOQd4hbBApBBUxoOgTZqDTdbeQxfOd0dx86XsUZXHwkL18XyfUlKtsr2lp6wWGsa9eeD4wMlAvaXk1Am9FJSSKYMoqLgw2G8LAwpIFuZv+gB21a6hoyW81INBQDQ/+d3ye/rNdHzi3EVV0x9rTSABtSRVIswmyKWx2hr/rnt4gzsO1a+7cDlRlg86mHdGQsoRLgn495aZH7PJOpIuHqO+OfDqcmuRTicP0p0ZvS9EXNbjgtSdaAh+Yhtv8CazbbSokWl0H/0r5S+G++o8V5D4ByPhwYDNxoYJFPODOcfxwGdbtIwi9ZzUD7m+9pX2XmOsJXD9bngLbPq4T3VQKktMaQnrQezEZhHz8bDj5k5fVeyt+B13Uurx2vj09/rverTqfM+jk4qpgB5B3YgnyqYuikHoNsO96qZKZyqjroObfK9ZqfUQ/4e1ubgVDU7/7aYHamd8i+d5cUT7q9uYpYS5jJ+Ow76fQ03COQA+qdeMOxkgBxjCm3UMrDp4SZI7HmZpZr8utNPFeZpCh2AO8PWKVmMlMOjwX0bPHX0jBtrPy9oLY/CANnis/5S7GSi7UTHvSAuSADRNiHP3wBmUc4m1/UzbnjF+JJOAxpx8RmCrAVFN/44J6GyK6Nx8i/5D5/v62KO1P6AhuVNpzTsMyBdpfE/SMXB103j6kqagSAgbOupscc08F8+PoO4qWn4PzXISAkmscBVJ7wA1/EhrPycfJDPoWHPBh5mdfhOt3aYIiq5AnO2vMODIMBjr/DAMtZi/V9mHcMgkbxrHDZD9KL4/sjs/+pd8dvTJ/aF2yCXsA1Q4aGizkoIyN1EmvKzp2S6wtx0xgoVX+U14ChWDwSAZIJatzHlhl45Ndd6MdwyQRrtuGjxnE7uP6Zv2IsJmbMuo9oh7nMGxH45l04/e/3V1kJNrzRkZqPNWobu2SR+4An7APuILEqYGsrUQwGfp06kFKOjyD5FYqt38TF2rw/luEtg2QKUXF+L+sT3h7UXoD+x7G6B/qDSjdY9/begD4Qo1tw7EVUPXufPQ5c5c6v6LyBvQcWqxgE2nB2NGmBRAE5j0h2rZoVp2RxDMxWIBIBL2qgcs5p67Fudu7PmqjYg5nOX0oXmVauuXGyB8po2js1gbaOUj5NN3iiZ+vjiOwnXxWawqFi9fiwzlkO7MNA==", "salt": "RTazP2N1umi6v4jN8joHFw==", "iter": 600000}</script>
+<script id="payload" type="application/json">{"iv": "33hkCTbG2OtY/4gS", "data": "J2aoJW4AWxvOYQIXW2RjyleLK7Vee26dGr0Gqa/c959F12m6vz5Ospcq9S6tQbKR+tNSfplLWDJ1RQNzjYbGeflLwnEhCR3l6Z+8v3611iPD9USdUnchCOUZtRM5i4n4cBPCt8yYyG4xEIIXL/QAGAKJepRSkAPbTDaDloTgt7M8TaAdVU0BhycmTKepCWeCuEsLK0ClG8XvGYwXnQjcjxdx8LVDYleqHTvrM6JrNtcSVorjFMyCxz3LZ19NffVHcq1cCTQnOJ/ByJrskdoDtHwy6p7GmIbU+U1tHEg3ltoEfn+OOVouj/oiQNAUNk1rC24pT3G+BbQEHDAYKJ/TYPNMrNiOM8STyzCUK2/B5BzGBXPArbC9JoUACSVF6jV1QLJqCxDO5VL05tpWc/rA0QtTs8u4SRpG9jwYJ1pftcFJlA+Pq+VPi5LHQBmNA05kdYNt636As4WHJ4fB5YBYetSGavbiQqfkL/zJH88cMnGMXOUoYSSOifrOi7tVdq0d5m8lSzSVvXwgPnUGwtRYDScNJcw2/IPhrEP5zKv8wbWoq+X9iEgtEN4VeoxjyfBEZqzE7/cVjuSj+xsRQYYI9NaBaLKOtQYblezKgSGFuuRxYK7auLFw1VUsF3h7SCmT5PPV0hIOncQzWKVPKYotgqD0ytFmTZrvcziMozjUN4u6uQbsHNaCIsFslP2+bt6of5AXQKXURe5MDcf5RsdHvG7y/nqsxsVmzRZ8VU/sdEYLJ38v/Hdug6wv7HC4/gm0lHrfTC0M08YUR3oacCvdOgc8hQAdidbgjH9zQEu/cfzmUXQoI90cYgYUiP/dXLp2NDpBmmOkJ8eLsujRk0luISsOlY52rvQN0SuOwY3w7J1Db3UDMhm49pLOmP7oCaOmM3j1P/DBEalerB0bqtTdsvxDkp9+uhunqThEkGXpUI1g0mlRmIsX/eWtMQDrcljAniXHJUGQEtmhajNU01jz1NCScYF6sdXhDytlqv1y3LqEu+s98yTP6B92ZThVueAUoeiydWQ/3wQmkjRSXVCaT0OTkdygQS8rrHDm/0vypfMvhxBwA90GxhzxvDqJn1dNrnf27GsZbBggPIMcuwac8wSLcATGnB7EjxzGINw/i+BDbpdwgWCSGbrYRACNngD4zsa/GQi4f6mAlaoGKgfKvs+duJ438oaOk0AINMDJ4ymfC0bLgTkkcGyliQcttjyH7pHx5jglcuI9h8oA99XM7aFmT2dusUE0ZGUKr8TLHwwPVRA/ScGeJFwRdYY8AnWDN22MhQXho2BRLP+bQD8txxZGQ76387WV4JEdSc45UeZMO1Pf2p+r1hQnNue4j+ofF4VKNzM3+Gx75klPXp3dgJHHTalEvK6LWUjzgxhPM+Ebe6vK198U7pA6ARl++d+kfqeY0sfepgTnDCvj3FQ+ob6QCjLSFS3M/hg3CTa/Zqze80ACKw4bcBnoC+JoZ44yZCchPbNz5hZdNGArtXhBSPvejG34NDOcr1aYnrcutxCN2oPTxzy8CqbYI5s31Hvt+J7qosckaY1R9CjZNQJfgYPauDJQ4S7LXTY45Hd53AD8z8ki0YPeeLPJhOEZj5wmjGe9DsP3RlUELCfrhHNoOGCNy7TAZsrafj6/Qw6n6g09w/o3p42npAkiFC4rjiShjMDhcHVGLG3Go2QdWnUodZLibXpSQd5aUNk4Rh6D/Y+7YuMhFbmkDhQG/8wrBmFDFFHVq6LcDyqaFroEyS8PYiZAptNM/0P8hJ9qN+GfUtk5+azdTbNqMSsgAjok/Pjw1r64w+AlTc7rXPwERVkldsk5LwojwhHnVXpRrojSQH2A", "salt": "RTazP2N1umi6v4jN8joHFw==", "iter": 600000}</script>
 
 <script>
 const P = JSON.parse(document.getElementById('payload').textContent);
