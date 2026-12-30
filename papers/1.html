@@ -10,6 +10,9 @@ window.__afterShow = function(){
       if (el && el.tagName === 'DETAILS') { el.open = true; }
     });
   });
+  if (typeof window.forceRefreshPlainInit === 'function') {
+    try { window.forceRefreshPlainInit(); } catch(e) {}
+  }
 };
 </script>
 <title>引用分析</title><style>
@@ -105,7 +108,7 @@ mark.kw{background:#ff9f1a;color:#000;padding:0 .12em;border-radius:2px;font-wei
   <button onclick="jumpFind(1)">↓</button>
   <button onclick="toggleFind()">✕</button>
 </div>
-<script id="payload" type="application/json">{"iv": "xjdBXVBJvhbjVC08", "data": "QUJt5mrbbRpPvtphAndKUkxoi/hoTCMvWAaWwGvSgaMnrp98i97xRsKW55BZJD+C4arX07/fabp3yR2NGraaMPRYAqg2QB1zk2YKdIKj1j/N5d5Ld2oBQ4xc7+xHQrxvVI2yBLVXimLzFnSKeZfWe4CEvW8qFOyy8QJE9xRySREZGN07la+6QhmH86HXfIu2WC1VcxS22Jteo8Gsav3HZToAcyhv/pmShIat2fGU80Bcuq5flKYTdNx1Od2VIe/VBoXZQcGP0J4B8OqgH1P55/9RyHxePpf8wfz7KUdPQgGN3GkcTE+cbfC5Qro4VfGoK4ASqxlPpbQl4tixvfoMTKeopNydDkCSF0A3Ozxt9HD9TS341LOM6sTEPEJxs8o4gMxfFJkQZ/U4DY7dLL52V5qWR5Ivz55K+T2AopQqm94saV0Qjo7D2Rg8QwLsfiA8By+JrgdPoydy2iCqSJ4EhYwfpPCgvwPg65O5OrEP75C40CZXUugR7Bzz7p3XlTsy6KMVDqt0mXe31H0GaEhBXzVq0YPXGzoBetsIQcgKkktqmYWCqhNs5HK2XByTxGazugHhtJhTQCU1xnYlN8K3qKCTo0IsqCScBsLKgECYizQYLNibD46OBH6tMbsL4SzGxpYPUqEcRMidIaDdV1DssSecbr6oRXqt/kKq26jWEijPntILtFUX6GYXcxqWg2PG4sz3CbK6NLaGEBkevGCTGxmPSoUSCPAb1gzmY9kPNjy6YRzh3xFsLtG4QsWgZQPCeACEmmxsF0Kq3vlVd8GFX/VLcuG7IaWH/WHge/OVvPL3x35KMJNxpz/BI0UTk3d7bbPvzdqwgL9GMTJx0NZpz2NxZaf86LOG96sjOcv6sOIi0j46loGQtzhR7UeqSCv0LFNbrc40CpBZ8TjYUQVjFbaiYNeGBrO6nsivo3ljLjXIWy7yXniY3zEbAdXXn3xQSmuIcXCajo5XhpPjb9CqKo+i0ok1qnXeChrwHk1wb+oiFnbi4D6wvhxS2VUgbTyJi6YdOukRI72Odzt3d63xxs+1W18nXdqp6Q3G9z7Asf8WS6vd59vQTPpo1U/C0iBOBRKXtdH2aGJVnThykmUyjQLrs3p2WpEoJzPqzl2AHlzQ0QK2AQiGE4ziv9ePkv9Ozxulke+j5gMNz9fGyc4jZ/fhzqpFxypNlEJME5A28YXoRHpkyGiIbz1pzgEkg4jxUDArqq5jL+7C2WkDBn/PsASi/oy8q0TrYOKzQfDUonmGIfxRrJUaduMOjseG1jMFOMf0S5y1XcJp1n/Kck5XndhkKtcfHTph+u1i9BGp8FZ87nDi9WuvEDIH6MRgaiGWwH9vUbNfgOFMHGFFxnPNvJBMm8lz5P6/dAcU/6xXiqPy87cyexnxHBcWra1EGzCXAA0SBJ1llFt9AJeNbmrBQ6oxju5zSE31hTcBzSb3wARCCrUb4qcD7n0DsaGLdXfNS3my42g+eP0h+okVAx2V1jjnmg==", "salt": "RTazP2N1umi6v4jN8joHFw==", "iter": 600000}</script>
+<script id="payload" type="application/json">{"iv": "FBUxSzdzl8DpxZ00", "data": "2RKpY/8TeeSqjHW7wscsjUOzzOzdrJ9tFR1aI8zfQsOfQITTTUSy+1yWNTxT1k0fgUYkrv5E6U3gWcX9F6AqxIOk94PzbqM5zI0RWeIPiNqtSaSxZvUxBvtEluPh1qwxKCZPD2jKDbzbWopHdniC+FlrhulYGFGH/cZBQSK+H8w705wqaS2llTZhzumCDrqxXcFiikfGbJayNnA2TKbu7j1SQPhQ/J5Z6SCgEy/YaUpQEjJ0gjmLHaKu8xG4TXc6R1WEx2iATUu77/a8cypsoCh4wH4da+eM66Mp9E+tega0YfMNGKxhZtGHD8bwq2KLitmBeLFLH9tfzB3aOd6reJKa5dXHj1MoIYbM/kg7VZ32ibHTcqyxDUI3cfjDs+e0Lrvh2jKnN6mxRHeckDjHhQZwLp6OCK2Z0mjjTe6q26tQtkeeDmJaQcAXuzeTu9rOlU18nOrnxJj4kMhJYXP+YTtk560NoLDHxmwEdRaPXuiqEDXoeucmfR1BAyImZCcTHUkLMaDJ79jPnjG4B7KqKSXP3OSsdL4X9sw6L1saH+auCz4tYugWAx+VwSC5w+w0b3EPWorl49dAW6XTJ84Twr1Z4ysAezXar15syYEj4yjYS/YUnHC5OIkHjamyEGsbanaJ1sM8sADei2N0cxNXTs2dJikGdnLvd8ecJM7GhGdv28NMDMqe40xBAwX30y+Z51wXVm/wCMO0VQf22U5as3DKJvnQwQrdsv+RNyi7xenTBxTmy1Hm+QOhcpCJZ0gaK414TWznrxiEXz3DR3O3CWBcaeVmcw/4GaKAqQMnPagVibbMkz+qFRioWpZe6D/aBBXYaNNszlMpJOsJmqIePNvrrOKXgmUw2Hdzmo9VHTnDCBc0jB3+r5hOs07hBU56N/KhukO4/XuBxZy/m6GQh+cNQeowlEupOfcQmmPE7WUH+7wROelxZ1rJRBZP5HPRs9YqsbtTvnqZWp3wHrAq5fx8cYI8X0rtMkdthRVKDnkCjY0nRfPh/3MyI94W0SACznaRoKBlZt/e83D7P3FSUPidfoQgWAtPFWD5/C8Nk7F30zXeV1rPemxlErPubxfMsY+F3cUgjnJYLqbtAfG8CWbafn2AKVLJNTUKPyuRTUKletDAPUVdqCz86uN0dPDn01xbLZvmyqDJswqP5se1RBeDlL2i8Y45s6A4+VptQq/Pz8ct/XyMnqXAj8dgSiCbS335WZGopbT3Cq0btVoOn/b851rf8cLmTi3Qi4ZR4ZRaNEFQmzgUkH0Cky8DyYSMTkfFtXbGK2Zox78j2ZxLvvI1eqexqoZilN+diRB55tS8A1S7fPxr/kHgmYMU2VFB+ddZjIPC9JzukFTn/W93U6QSIHCrL0wAv07VA/KYxeSEfte4JBv4G1r/CYi05HmHbPTwv/bitRJ/QL2sq6SEOJL7bEAnyDjUqDODg22/Dq0yZ2AW6/VETfs4cyUS1rnEXRI12p8CM51kzfwGtnuBEXXNtQ==", "salt": "RTazP2N1umi6v4jN8joHFw==", "iter": 600000}</script>
 
 <script>
 const P = JSON.parse(document.getElementById('payload').textContent);
@@ -139,20 +142,29 @@ function show(htmlText, pw){
   if (typeof window.__afterShow === 'function') {
     try { window.__afterShow(); } catch(e) { console.error('afterShow', e); }
   }
-  // 从检索结果跳来时：内容渲染后手动定位到 hash 锚点（原生锚点在解密渲染前会错过）
+  // 从检索结果/摘抄跳来时：内容渲染后手动定位到 hash 锚点（原生锚点在解密渲染前会错过）
   // 锚点格式：#s-{eid}-{Sx}~{搜索词} —— 有词时精确标出词并滚到词
+  // 旧摘抄无 anchor：格式 #~{前段词} —— 在正文里找第一个该词并滚到词（与书库 show() 同构）
   if (location.hash) {
     let raw = location.hash.slice(1), kw = '';
     const tilde = raw.lastIndexOf('~');
     if (tilde >= 0) { kw = decodeURIComponent(raw.slice(tilde + 1)); raw = raw.slice(0, tilde); }
     const id = decodeURIComponent(raw);
-    const target = document.getElementById(id);
+    const target = id ? document.getElementById(id) : null;
     if (target) {
       if (kw) markKw(target, kw);
       target.classList.add('hit-flash');
       const focus = target.querySelector('mark.kw') || target;
       setTimeout(() => scrollToFocus(focus), 120);
       setTimeout(() => target.classList.remove('hit-flash'), 6000);
+    } else if (!id && kw) {
+      const m = markFirstKw(app, kw);
+      if (m) {
+        const block = m.closest('p,li,blockquote') || m;
+        block.classList.add('hit-flash');
+        setTimeout(() => scrollToFocus(m), 120);
+        setTimeout(() => block.classList.remove('hit-flash'), 6000);
+      }
     }
   }
 }
@@ -200,6 +212,32 @@ function markKw(el, kw){
     m.textContent = node.nodeValue;
     node.parentNode.replaceChild(m, node);
   }
+}
+// 在正文段落里找第一个关键词（旧摘抄无锚点回退；只切文本节点，跳过高光/页内查找标记避免嵌套）
+function markFirstKw(root, kw){
+  const low = (kw || '').toLowerCase();
+  if (!low) return null;
+  const els = root.querySelectorAll('.art-body p,.art-body li,.art-body blockquote');
+  for (const el of els) {
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let n;
+    while ((n = w.nextNode())) {
+      const v = n.nodeValue || '';
+      if (!v) continue;
+      const p = n.parentElement;
+      if (p && p.closest('mark.hl,mark.fx,mark.kw')) continue;
+      const i = v.toLowerCase().indexOf(low);
+      if (i < 0) continue;
+      const after = n.splitText(i);
+      after.splitText(kw.length);
+      const m = document.createElement('mark');
+      m.className = 'kw';
+      m.textContent = after.nodeValue;
+      after.parentNode.replaceChild(m, after);
+      return m;
+    }
+  }
+  return null;
 }
 async function unlock(){
   const pw = document.getElementById('pw').value;

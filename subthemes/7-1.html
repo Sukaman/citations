@@ -10,6 +10,9 @@ window.__afterShow = function(){
       if (el && el.tagName === 'DETAILS') { el.open = true; }
     });
   });
+  if (typeof window.forceRefreshPlainInit === 'function') {
+    try { window.forceRefreshPlainInit(); } catch(e) {}
+  }
 };
 </script>
 <title>引用分析</title><style>
@@ -105,7 +108,7 @@ mark.kw{background:#ff9f1a;color:#000;padding:0 .12em;border-radius:2px;font-wei
   <button onclick="jumpFind(1)">↓</button>
   <button onclick="toggleFind()">✕</button>
 </div>
-<script id="payload" type="application/json">{"iv": "xy7HBeZoNVcomf86", "data": "is/DmmpcB7ngJVK1742UDah7n/3p1B22iJTRsBT9rZ0x0TDCu/fDpIR/pnZevj4gVWDuxG1OS9wHm3rK5GqMHiIcdZ3HaCDI08Pb3u1+fCHlelfdf74DbuDOUGEtDVOrNyts2TXhUjmT9iGUZSyEwf//xHMgwGgOB7fqx0km3cRV0cMwsE3rcXhJ4md/rDuDKkFyYsHa/FvjotGup4n1k+77cCAF+XyWu208LqVZEt1czSQ/IuuIExCJDTwjuENJcJtCtIeZzsWynhxElIjuSW+PcJ/936BhBJY0IfPy0kfcPfALpThORZdS3PQSBWF+xWheRCwiN1ASCg2hBx1m5h+nhAdhyxs9j25PFXfUWVSGbLA5Z5+f8gvB3gC4+tVAqTFXeTTqpy3RDLo5WSUAZnGH/cDvN/MVhAFWsPSOr/gP2Y6oTzNxUhMv9+aghG44RCwrs+zvJWzsvYgX1vo3GXHqGRRtfvxdl2CE3v+RsMO7IgH4LILqUtfeJvSVhXGJxt3xcRYBEpSWEtvw6cK5aHaSwrnEk9ZvUyHrgPJYaBBDW5p90FYaMU+BjpdF9NFFpumEUPRbZx8F4vWhK1grUXgh/QIao/ulAwA1b7ZDgg5cvnea4cv2pLOAETDmtWtzae9Ejizn9BFlOwkIwcCUJGZscbmJT6mJ6GvtOemb+isRcKDe5lTX24D0NxET4sScLRKaetycOSeZmBt9u2QN0Hgwg3HCpEd7me83sUQ/8U/8WGtIMVHfTdJ7YFvJhN4f95Y7WITLRoFdvMnyFyQJ25Dc76sPpptKa80BU5XY+Mq3RXeU1CgE0gMEbqpkVH1qfkSQfd/g8UibjUC4x95z0zKKziuzkgMRLXaTC+mgejr1MI3ssztc5vTBwQ6l0XMoxw5SEDIIk5u5oSzTxE6qzUb+cl3YWXexbCKvy3a4WVlVZSTEgoOVQPSfaTu/W4QvbZJNRT2L/2pWLdgTrEhS188FTVEm0Z3V2lEXwEx1TIxxmRzRtbvhPEimorblEH0w9nVt81OPgr9zADDguISUGeULwXYSSXMy45Xqhx25S3RIHX5H8BGIQ6UiVI+ycVId8hdWQ9ODZvJo9LNCnld3fXtxMwYPmikjS4Ug7MKHrIaq2In47D1yvzJVkvGUoAoIwul+gUBOJ9+T+loegmjT3nLg3EoOAm3NtKhoJ9K5fEOgtasoBcQfwmCOuDw20ePCPBTfffywbFWFqimjyiguHCM6CzNNmW3lwyuXDYSSjljlnz5772mJAIKrvqXVI+OENmgJcbguiGxXZ5nPNdBYLJrwkSbZR7MeTEHz/PxDCokyP4GEmcZ0GttpD4hIDFif84IMkeI0FKhc2+nY3T69wjELOLZQ9C/8V6yNJJ/0tnb12w4O1X0qBcEAOF+k2ReEBlAGRh1r9JBTFadn45vfgY3Jc7AgJdZGAE59WwOmu+uu2gd0n28pIdLojKDlXrY2YVCJDQXWegqh/DWB177XOq5TDOqni8vwP6CV/8OHmWIs4e1PD4jP9ZKS9qknn0jlQK2DyXz2eSBHBJ16vG21UNyPEW6wegFH5rEegFApgXOqpmJxn7qwSIA+yS/NvNJjaeIfeuIUw2pArzUxxbEZRvNR46zxhV/1t1FvkIDw6g99ZpWPG7zmygnUeOPj", "salt": "RTazP2N1umi6v4jN8joHFw==", "iter": 600000}</script>
+<script id="payload" type="application/json">{"iv": "Sfprm2nVJVaD9OSv", "data": "CLZAN/UUVKR62nqQbnETDygy6/E2THtdXWslNjC1tbG3j1SGewKfLPOwEe06dhf6RanJfpRhQgtICGZP1m/HgQTlb+K8nhu7ze8I3mHuRH2//Qz4cSZstt3DzWgd5UqHnyhzqX0IL/XcZBXYelLVuWWpCCWk3O7WDBFwdAYA+JoKr47sXH5o326xRIB4Pg+L4Wqh5wMotd1U3zJRgw5NZfv6XbjVni6hYc0lgpAUYkgo1nd6QVtHrTsq2uEIHSMWzQuBfLTlWSOVrpz+ChvncgE8WrLbxPIeyKL3zq5/lAfe6bAd2e3uXCuR50SN7BokgPZbpL3WrNuPuY9knq7vweV+Fmf6YAWjLR/xW0RHfgBU1Sp4UFiIDO9QYmyjF2XqtLfYtlWazUhhdH28aUIRZfmqVh52Un38FPq+5VBQpi6YgQhTJqxaHA8QZAittGrjO/LtL6kheJeR44Wfz3iImyFZLl3I0sgNAZY12kJL+VVhU4rZtZCi3qOxOoz6phnjRgkAI5TPTDRy3+/7bY9IH70ZvXqKcT+CD1fsGwHRMvjFRjFWx/8Us7jNpe6oWSvh2ABqITRlJxe8svJq+DL84F4REu1Cn2J9PV61Co3uwzNOXibUBLJM0jTLSOwjBs5MECoYWDbnMc1q4nA6v1XSLPsiCEYz/grk6p3Gh3ztEJanOClAxBrV1m2D2VlGhis69mrqxULI2cUjKj46NMoDHXvs8sG7a75e0j/tkxUvUQ/gUjh2GKGTlBoAxt3g7bFRQH64OIFsqnuE9ioBVsIPcwFCuSYHlmNVnQrHhXcI4B79a2gIS4rWaCTb4jw+F1D31ufVCwdYMerXkFursAqpbaAa5Ne70DzOIxdQWYF1nbkaNRPlM05PYjRDjBaZqGhOPh8uo4tHdrs1fzrz9WEVMr24zhlm4TEne1+YabjktftuCooHY4pvn8IQyYCjtZAbHcv2iY+LcdjJfZKOs6d4ppW3bgEK/lyJZSaN1TjqrnzLrBuMhzV/JCHBS+qRzvwV9qZGagVlNERDsJgHEtDmO1jyXLqXz7RMo0ormkuowmVI3yL5YOr5T78tmmlnnn4VqaoLKhAbNav2S56/nw9HbdRj9e6xyoHJHitAJbAifIV4Tuo7Gg0W9QqKZ2/WdnALTZtIpnbSwIt0EBkvKaO+3zLbiFcYaXcK+7B1Pp5sEYKSicoUc4p6N+Sf7lbvjfoMvAhIGwK5a+T8OFRCL3uKZ1R0ALo0KDXxA5pfmK6gG441YQNCUwwWZegZTjpm+oQGuG7pxI3oZQ53/Ex7RmQl07dxOHFTopSs4FI0fVlfc2wr4YE5HYuYJiA2MnE/bS9cPYhWrbXS3X2zySmUkQnmZ2ZxfcgMaLrheeZ+at/o+PAM692WPP/FYKVx78EDICZLlmQzObyACpdi/96N/wdZPqwfO7v4OMy8DOvB9+nHszaHTcfrAFCffh++HsMmX/KGPxwn1deSyUVJ8P78KyBYLJVI8K85vzM97PtfL5UnVmHsS6jIVP3G6iAd3iLDCbEgN8qtXqbmmXpUE7UVAm5w4TXfgVAA3TRIH4Mb2SqGHdGaElelyoUngMsJZ+DesUK1vFegaL5wRkCUBKZEshhDNxloLg/3If11aqGosXPnANyFC0C9wRTYPEVElM50", "salt": "RTazP2N1umi6v4jN8joHFw==", "iter": 600000}</script>
 
 <script>
 const P = JSON.parse(document.getElementById('payload').textContent);
@@ -139,20 +142,29 @@ function show(htmlText, pw){
   if (typeof window.__afterShow === 'function') {
     try { window.__afterShow(); } catch(e) { console.error('afterShow', e); }
   }
-  // 从检索结果跳来时：内容渲染后手动定位到 hash 锚点（原生锚点在解密渲染前会错过）
+  // 从检索结果/摘抄跳来时：内容渲染后手动定位到 hash 锚点（原生锚点在解密渲染前会错过）
   // 锚点格式：#s-{eid}-{Sx}~{搜索词} —— 有词时精确标出词并滚到词
+  // 旧摘抄无 anchor：格式 #~{前段词} —— 在正文里找第一个该词并滚到词（与书库 show() 同构）
   if (location.hash) {
     let raw = location.hash.slice(1), kw = '';
     const tilde = raw.lastIndexOf('~');
     if (tilde >= 0) { kw = decodeURIComponent(raw.slice(tilde + 1)); raw = raw.slice(0, tilde); }
     const id = decodeURIComponent(raw);
-    const target = document.getElementById(id);
+    const target = id ? document.getElementById(id) : null;
     if (target) {
       if (kw) markKw(target, kw);
       target.classList.add('hit-flash');
       const focus = target.querySelector('mark.kw') || target;
       setTimeout(() => scrollToFocus(focus), 120);
       setTimeout(() => target.classList.remove('hit-flash'), 6000);
+    } else if (!id && kw) {
+      const m = markFirstKw(app, kw);
+      if (m) {
+        const block = m.closest('p,li,blockquote') || m;
+        block.classList.add('hit-flash');
+        setTimeout(() => scrollToFocus(m), 120);
+        setTimeout(() => block.classList.remove('hit-flash'), 6000);
+      }
     }
   }
 }
@@ -200,6 +212,32 @@ function markKw(el, kw){
     m.textContent = node.nodeValue;
     node.parentNode.replaceChild(m, node);
   }
+}
+// 在正文段落里找第一个关键词（旧摘抄无锚点回退；只切文本节点，跳过高光/页内查找标记避免嵌套）
+function markFirstKw(root, kw){
+  const low = (kw || '').toLowerCase();
+  if (!low) return null;
+  const els = root.querySelectorAll('.art-body p,.art-body li,.art-body blockquote');
+  for (const el of els) {
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let n;
+    while ((n = w.nextNode())) {
+      const v = n.nodeValue || '';
+      if (!v) continue;
+      const p = n.parentElement;
+      if (p && p.closest('mark.hl,mark.fx,mark.kw')) continue;
+      const i = v.toLowerCase().indexOf(low);
+      if (i < 0) continue;
+      const after = n.splitText(i);
+      after.splitText(kw.length);
+      const m = document.createElement('mark');
+      m.className = 'kw';
+      m.textContent = after.nodeValue;
+      after.parentNode.replaceChild(m, after);
+      return m;
+    }
+  }
+  return null;
 }
 async function unlock(){
   const pw = document.getElementById('pw').value;

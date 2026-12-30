@@ -10,6 +10,9 @@ window.__afterShow = function(){
       if (el && el.tagName === 'DETAILS') { el.open = true; }
     });
   });
+  if (typeof window.forceRefreshPlainInit === 'function') {
+    try { window.forceRefreshPlainInit(); } catch(e) {}
+  }
 };
 </script>
 <title>引用分析</title><style>
@@ -105,7 +108,7 @@ mark.kw{background:#ff9f1a;color:#000;padding:0 .12em;border-radius:2px;font-wei
   <button onclick="jumpFind(1)">↓</button>
   <button onclick="toggleFind()">✕</button>
 </div>
-<script id="payload" type="application/json">{"iv": "xiGhmf356EcmUOE3", "data": "6f4/hETUfIhAWK21klefFnYYlky0RCSg5JI8HPBNpdV70gFNhyT3dyb4vZeLjtSKL4Coycl+XeuAraLQzUjPH1LB9OyBnPwLu/1W/gHpjToKLQyiIywVobudXL45ebD9B2+7M1PjKmNjoLK/2ccXpsUqScLYRMr4L0ZaubV3qQm992j+ywAu537myw5TuoCWeyn+O4ETwoiax00br9OOqDdSMdQ3Rf8Vsn3t4jm/h1ZcPt85skMrrw0pN97AL6wQ/T8AI9Tv9JjAgjIz3CdR1cjkU1VehhGOhSpI9Okpi6gbVwxX/N/IxfLgIMUEmqBAOFo4uWHeFlOqqoWbHiWPkRdOSIxwRtjseMQEZZak+FkLUmww1+1XmXRGUCuk48oAodcA/EOMqDrUjBQibgnuehQPODrHKqBmuWqhrkMcJ14g+H843QwpM2o+O8oZ82BDQdAomOeOMIW8Sb3lzluVzES3yBr1kKRUF9/wVO2ZAAWvcoLo3r6P5YjLeZDPoskeo3a1DsUF/j18DGR6rxb2vkl5OfFDh2nY2ABKg1/ZvyEJees9pUFhOsdiDQoOVFIQVg2VewVr4dnNy8rN54Cbrw19ZcrdwouHMCWR+JPq0Hkcijb4xo2/OtQpK9fBUUk3ayPSQhoW612IJQ+N5Lyi1CGYjZ8GSRTQwTPb7hDAsR7cBTuDnUrgDR8u4xVQ4PGHqbuTSCDCSxv6S1CSbrWduM/bYnZv42gKcGunaOpC4MrBguU7AsztyX0xfPj+7PiQ1O2dtNI3nJJzQQ23FwrAXNlT2L1PxqRsIXAfvfexDMg+2mzBoCCxnkdBK6s6VvpYmg+euN6ewMntMyWXbrguq0VNudlqAQWiE6afrvQnb5rkLpG8rAZpsHWybem4zuMGO7yaHGQO4iFiuwsCDJnMzHoQMTqeckA4yMS9K82tWyYcY1ApdvWozVFTHgL3iBVvArCaedZ4LyvzEHx91HJU/w1E9c0rGL10Kl5YsEXBGusFY2pVz2DilzdsfhQ/ze5U+Ig69o7lrcvC3PQoB/18hrurU11OVpyQAPlftl9tc1Y6UAYfWZKN7I/91FK4S1bc3Tdn+GK+2HwGHYfXWXqRJMovan8+AHYnb7Z5bIlv1uE4pwHsbfnhUfM3y7/QvR8lBzMq4UvmjXcfWbiB4CaDV4hbblHVfuWrU7wBTlTgWeoI9MAdwqIXXdgICZBJUu97pXbF4hB8JqI4HVm6Q0pn1v5K45oCTGUSje10HdxgcE65z5Id1s55XO+h+mPAQUDAdvxZLg2Hz3p0YkBlQ2iRV7odknEjAHawq+HZqVap+2oaGxSzet0UF0/2uUgSpjl6L+fY2Aur5C9N/Dw/527RJMZw86mtL4O8SmlYL28F1iCpFZv350w79LqPL7K+hrkARUhSlg==", "salt": "RTazP2N1umi6v4jN8joHFw==", "iter": 600000}</script>
+<script id="payload" type="application/json">{"iv": "zDNlsKBAVx7JFYPg", "data": "PSsbundVStka9cc/LMBNPNtHwvHx8ZEonCM+9MYpfghZOCXYh3QZp11VJDSVRq6tKAHyQh3qen7tqB9pTprPdMuGJerh5X/jm5p1lUFtq3Iw0Qph5zAl6goOMAf53cctHCx0meNVjHx/+AKMb8+Rms0dDcOpgdA0wO1/PnQpaGFYloo28HSBswLcwipKRGj7IGR8l2qP+JhjbNC9+Ml3os+tDc341pdFmX0+dxIUgM/lsgvxlg6apKVH6L0Qz+LIrEgfcUI4CT8qQYPUfusg7ETQ1Nn4bRSHRyu5oimW4XkmFMFl3jhPXgO2Z/PScrJfli+LivFFuu+y9RZMOyABXL0AiwSo0ymdPnp0lN/pQP+xiEOp5kWOTSZU3DiM3tRdnCnO3IAAJxZu31NA34YT+JgTF+DLlvJnr6IO7/JTFYgBxKhwWCVLsPNut0plAl2BEikPDb6b5bWyDlj/SIHssLA5bP/PsTRmHScgtVXW12K08Q3a7r5VUpWPVk5hkxMFLIUK1DGzhFhZ9YxZZywjrNtHEKAMHv3wS3zBvyXWgZxhJD1hzG7yVBYW7aPL3kgzqhRPeVs0ZC55gUnfDybnYwaI3EGGX0+7q/8KadpkeHDKIA2N6aUzDsPCu9ioEDWTGCAqlmBkZVtci1bFbmrLJ7ycCLkJn+FqEijG6YTZ2+RrPAmxmE8nqj45ISscY7ec2OR9NT2iaXNnBLStc56Oxu+6gpIKQuEC8jIO6RBfCczDPDvD9wz5/a+Vu/57sCJhNpD9Dvr3N7CinaAbi+U5Sy0vAKE2KKsdtDxBPcRF3TeYxv9osbHhaLGP88DaFgX//cly48r0YlfcmKv2M6qrNTWEwrjergKkePrkjGSRVN3J6s0lDbqruZpHfMG0DnnLOhy3zW0maDbYpwou1teT5JRWTuuDTikBXsDAW2wthHdAUmJ/vgWzR3Oof2oA5M5yCJ8OKgnwXjSoD/kV2vRILbyIN27RvmISYmgWxg3FEfFXJy7p8QxReVSJ1DOPBflXjL8P4ACvH0Qp4dn365bdRu/8qpVZDyaGGBfxjV/UvI9kJM7GlCZAgoS3Fw924yHcZ4rN/F9Xl+DB6webXSkloXQco5absxdnGNAqx/FtI5pYF3RbFa61xZ0YNMIzW837WueZS52WMXVNgZJSGv/za0Z/L2lgxaWkXPKlkBoFmSWtKCkL0zs7BXaMGotD0MftaJo+MhTz00qy7KHc5iNKmrVBUBm7VD0Ua/xUb1d/F3s9sMSt6RqnSR3XVJWr4MbTATkWNm6krMZaFtqaYDmdnr+ljUom7LdAEkKqYL2+BzstwI+dlKpYs+fbz0I4VbnvTuu3LHVIEsbVo8FDxJ0rz4Br0DJ95l7zUvtye9XZx8EF6o65sjUEoyrBS8wQDZa46yz5Tg==", "salt": "RTazP2N1umi6v4jN8joHFw==", "iter": 600000}</script>
 
 <script>
 const P = JSON.parse(document.getElementById('payload').textContent);
@@ -139,20 +142,29 @@ function show(htmlText, pw){
   if (typeof window.__afterShow === 'function') {
     try { window.__afterShow(); } catch(e) { console.error('afterShow', e); }
   }
-  // 从检索结果跳来时：内容渲染后手动定位到 hash 锚点（原生锚点在解密渲染前会错过）
+  // 从检索结果/摘抄跳来时：内容渲染后手动定位到 hash 锚点（原生锚点在解密渲染前会错过）
   // 锚点格式：#s-{eid}-{Sx}~{搜索词} —— 有词时精确标出词并滚到词
+  // 旧摘抄无 anchor：格式 #~{前段词} —— 在正文里找第一个该词并滚到词（与书库 show() 同构）
   if (location.hash) {
     let raw = location.hash.slice(1), kw = '';
     const tilde = raw.lastIndexOf('~');
     if (tilde >= 0) { kw = decodeURIComponent(raw.slice(tilde + 1)); raw = raw.slice(0, tilde); }
     const id = decodeURIComponent(raw);
-    const target = document.getElementById(id);
+    const target = id ? document.getElementById(id) : null;
     if (target) {
       if (kw) markKw(target, kw);
       target.classList.add('hit-flash');
       const focus = target.querySelector('mark.kw') || target;
       setTimeout(() => scrollToFocus(focus), 120);
       setTimeout(() => target.classList.remove('hit-flash'), 6000);
+    } else if (!id && kw) {
+      const m = markFirstKw(app, kw);
+      if (m) {
+        const block = m.closest('p,li,blockquote') || m;
+        block.classList.add('hit-flash');
+        setTimeout(() => scrollToFocus(m), 120);
+        setTimeout(() => block.classList.remove('hit-flash'), 6000);
+      }
     }
   }
 }
@@ -200,6 +212,32 @@ function markKw(el, kw){
     m.textContent = node.nodeValue;
     node.parentNode.replaceChild(m, node);
   }
+}
+// 在正文段落里找第一个关键词（旧摘抄无锚点回退；只切文本节点，跳过高光/页内查找标记避免嵌套）
+function markFirstKw(root, kw){
+  const low = (kw || '').toLowerCase();
+  if (!low) return null;
+  const els = root.querySelectorAll('.art-body p,.art-body li,.art-body blockquote');
+  for (const el of els) {
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let n;
+    while ((n = w.nextNode())) {
+      const v = n.nodeValue || '';
+      if (!v) continue;
+      const p = n.parentElement;
+      if (p && p.closest('mark.hl,mark.fx,mark.kw')) continue;
+      const i = v.toLowerCase().indexOf(low);
+      if (i < 0) continue;
+      const after = n.splitText(i);
+      after.splitText(kw.length);
+      const m = document.createElement('mark');
+      m.className = 'kw';
+      m.textContent = after.nodeValue;
+      after.parentNode.replaceChild(m, after);
+      return m;
+    }
+  }
+  return null;
 }
 async function unlock(){
   const pw = document.getElementById('pw').value;

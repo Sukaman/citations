@@ -10,6 +10,9 @@ window.__afterShow = function(){
       if (el && el.tagName === 'DETAILS') { el.open = true; }
     });
   });
+  if (typeof window.forceRefreshPlainInit === 'function') {
+    try { window.forceRefreshPlainInit(); } catch(e) {}
+  }
 };
 </script>
 <title>引用分析</title><style>
@@ -105,7 +108,7 @@ mark.kw{background:#ff9f1a;color:#000;padding:0 .12em;border-radius:2px;font-wei
   <button onclick="jumpFind(1)">↓</button>
   <button onclick="toggleFind()">✕</button>
 </div>
-<script id="payload" type="application/json">{"iv": "8vFxJf4kQY5/9qWU", "data": "Vtn85zDx/yZrO4Z+LUrDSUkZf2DeC40Gm3qyAHCBv0tnxHc4IUISJBAPVlLSR9jI4hyCua5tlbtxxHTElq5AW9Z7kmMGHrZ+FNlZmBkPWvJ9wa4pEiuai8zC2C3ETMs44cfn7PcKIreKdyRD34S/0rQL/hOqT/JxPXdXQOlZ3ZIc7BuDazlqXpKobxmv1onn1kNksgyaJ5FZKwPyflazTCDor52eScj9nWqHdASQT5ymBfTaZUyOvOKbU4/qW6R1HdjtTDWLNQ6qZaomOQwObBTqk7Sgn86wdjKj9cq5KgrDrFk8lQWH07JH24zyv/9sge/HCRsf2s9iZErsMB4fVlPUh8Eoj03UBEt1Pe2jqOopmsIhB8IGOmesYzU0Gz7dNoCtqPLLhoNF20TZivwLnelC1y+k55PAvHb5Ftl7ylD2Kni1rOWhEY0LivG4cv/bf7JNjKA0pQFAV0jmc4/nShs1MBbTQTtEnFNPBAPGv9L5lqCuJLUKmgXodMpz+vj/TwfFMHcCGqHEZIt8nUkOGzgcO3qOHxPXH9SNQbDkqB/kKleNwsECrzi1TlhXe+xfvrjdHi42Ps7Ks/yhtW0zQa62m24StXGz3vdNaHFriZH2frnIW879koIWk7Humo6H8BWV45rCFrtMGv19oNc3wz3FPCDDojsetw2C9JWiyNBSkL5DW6OT5i3GPBBr1zTCfm4LAdgucLdWvTqnjaxdSQtt/RmIbF9d5txJF5Ldm8PbNGoGuhdk15nwbyq2cFAMcBCYbIFOd3eEQtSVMEof4sTYg6KFIh9b9h+li1QxnluOo6v4S1vYUMT2nxOUlVuFcBsuA8Sho47v6hbmKB7dSnlNqQ2290FUcisrpnWI1WCWpQ/XYLKQUNPHsXUe3Z90rqbgIUOH8PnMeEB5aelxjGmQ6hecQmQ2oxNh63X7SsM5tiWs4oB/4b1LbYkF67lMpL9Tceqm0DVUyTEJ5brvVWjpm/uTRRQ0A1a//HmcvvJKLoOsgMfjsD+4Gcu586kT3RLt9OZibCEItF9wOor4k4sn6xHB6J4Gmhsag3i3Djvv7F//95Gpw1W/zWmsOWgjvqLaT+uBwa86ldigsPWz2Ps0c16nxrKH2C/k5Jq75OVvFdy7r7X1kiofxfkAdKRjffgfsfPsIlZgyrxrPxBroqOPqKbUt7VD6ggezQDD5ozF6Y8j+5+jyiHUd0xy9+ypEnaed/SAEg46MTJtViHyo9XYYd9gD6bSmPyBiBzHT8LYGGNvcgpnYmJdVRKcI3tHGVD1hhJuovb4f11EdTMGYsOuNJAJ8uwzzQh/2xcJ8UmwAe+PCs9Yhwlmfolh+mv0lLDmgHRfnQTgV7nGpQ==", "salt": "RTazP2N1umi6v4jN8joHFw==", "iter": 600000}</script>
+<script id="payload" type="application/json">{"iv": "7hFEy9Xw0KGdkOlt", "data": "N9+rwEVh1P8a8ChJQj2Z0Eu1TjAzS5g9vhm1d4AMQ0xz84Y767yIlj81ayGqkuRBG/tUEOMZtLwgDqnSZFS+XtlUmxKsMhkKVwg/RWkGmCLpRNZ5ycgSsrXGCiJ20fnlsNWt9tvAtxexpUqhEKlM790WOlJfNy0aIcvzCKB8zdQNuhucFkyCLKbwrjScynv6dGSaatuSlaRLIH122hlI2H5YFmZABek6ouEW0ttvCVrDaB9Lz0I7cB2WAkgZRD5uzPd8PB+cGdA5quWaVvU/mwhFv4zTe2qWCcdrpf+v3U6+AtjJ5kq1/iklhX5sAAvOvS585GjPaqLiucgdczviWjjHYo8TMn4d3akTHWF60SuxSoISFNbvAZqMGqozhbAFPaAJcNZ2nqtD8FOxzFD6J+nSf3zJURl8W4G7FcgAb2ZjiVri1/j9ylZf88KDszbvj64Shtc3T8VLXCHOJan4HrCEXOhd7TuC5D/fHZXC+zf8OO8TtPnI4scsBGOA0/6myBCMjaSbjk79Co6yOBbiFx8aGQ0YVB8IrfuxJgEW1h6+770EioYliBmS/eRP6447RdWT/vvHB8OVUuj7n10wWWEBz7iQF2Pa+yKcJNoCTrlgJEj5Ouid4uAliTmd+fhBjMpyYIH2T327HEtAtiL2qYtcWfVQ56lpHcny4qEbkyvzCCdYmtL8/hiIUJlKiEdmExvAsI2eT2Oi1clPygVju+uSja+cIG0Y3QhJtQPzucxE3qArroqvGZASAKgrilHpy14IvnK0E9JAqi8xtEcv17ClE6NiFsARnif9XcdFDB6KfSJs5Gdg/VhsvTLy9Vj5UqBfHUeJDCYYktHm0Cy66e45B07YPPn2FxivnHhqsx8AW1a/I8aO4cf9243A2Lp5W3fRXlY1sE+hSIyVFeVcad8d6yZubvajS3XdFUCww7BK0uXqNVZEIbIweakTd3RWUfJhaHsmzrer/QFP+9QvxgX7s7Ly1ev6gzJOwlR7ynLGoPSuix+v8va5Y65rqVKIH1Rnflmw+cn6rn1kKlfS2/FY1Trenm36DUiGaDtCSoEBZHCD0VE4kGzySi6Smlig2WO/aP8MxdGbnDlcbrmE6fT0+C/f/b/aZSSqLw8iQod1CNqcO5LEfWTZlvB89NondXmNVaUNGVg0KGsIRx09RgZG7b1wpzM1vJthDy7IUyYFOG4lJUsEy70VCn0f0xGy77VuEBLfu45RwA99tBd41dwpwhO29dd9vQqFlxvmNkTE+yDqqB1dB1iW6wZ/L6BG18N2zcPRZLTUct3ACD1d7fMpKEB2/Dl2xCwxKExqRrL7un3/6o/3A19e6lvKSVsYQWA7VgOkdpx4NnzwOA==", "salt": "RTazP2N1umi6v4jN8joHFw==", "iter": 600000}</script>
 
 <script>
 const P = JSON.parse(document.getElementById('payload').textContent);
@@ -139,20 +142,29 @@ function show(htmlText, pw){
   if (typeof window.__afterShow === 'function') {
     try { window.__afterShow(); } catch(e) { console.error('afterShow', e); }
   }
-  // 从检索结果跳来时：内容渲染后手动定位到 hash 锚点（原生锚点在解密渲染前会错过）
+  // 从检索结果/摘抄跳来时：内容渲染后手动定位到 hash 锚点（原生锚点在解密渲染前会错过）
   // 锚点格式：#s-{eid}-{Sx}~{搜索词} —— 有词时精确标出词并滚到词
+  // 旧摘抄无 anchor：格式 #~{前段词} —— 在正文里找第一个该词并滚到词（与书库 show() 同构）
   if (location.hash) {
     let raw = location.hash.slice(1), kw = '';
     const tilde = raw.lastIndexOf('~');
     if (tilde >= 0) { kw = decodeURIComponent(raw.slice(tilde + 1)); raw = raw.slice(0, tilde); }
     const id = decodeURIComponent(raw);
-    const target = document.getElementById(id);
+    const target = id ? document.getElementById(id) : null;
     if (target) {
       if (kw) markKw(target, kw);
       target.classList.add('hit-flash');
       const focus = target.querySelector('mark.kw') || target;
       setTimeout(() => scrollToFocus(focus), 120);
       setTimeout(() => target.classList.remove('hit-flash'), 6000);
+    } else if (!id && kw) {
+      const m = markFirstKw(app, kw);
+      if (m) {
+        const block = m.closest('p,li,blockquote') || m;
+        block.classList.add('hit-flash');
+        setTimeout(() => scrollToFocus(m), 120);
+        setTimeout(() => block.classList.remove('hit-flash'), 6000);
+      }
     }
   }
 }
@@ -200,6 +212,32 @@ function markKw(el, kw){
     m.textContent = node.nodeValue;
     node.parentNode.replaceChild(m, node);
   }
+}
+// 在正文段落里找第一个关键词（旧摘抄无锚点回退；只切文本节点，跳过高光/页内查找标记避免嵌套）
+function markFirstKw(root, kw){
+  const low = (kw || '').toLowerCase();
+  if (!low) return null;
+  const els = root.querySelectorAll('.art-body p,.art-body li,.art-body blockquote');
+  for (const el of els) {
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let n;
+    while ((n = w.nextNode())) {
+      const v = n.nodeValue || '';
+      if (!v) continue;
+      const p = n.parentElement;
+      if (p && p.closest('mark.hl,mark.fx,mark.kw')) continue;
+      const i = v.toLowerCase().indexOf(low);
+      if (i < 0) continue;
+      const after = n.splitText(i);
+      after.splitText(kw.length);
+      const m = document.createElement('mark');
+      m.className = 'kw';
+      m.textContent = after.nodeValue;
+      after.parentNode.replaceChild(m, after);
+      return m;
+    }
+  }
+  return null;
 }
 async function unlock(){
   const pw = document.getElementById('pw').value;
